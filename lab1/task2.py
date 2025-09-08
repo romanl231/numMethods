@@ -1,10 +1,10 @@
-from math import sin, cos
+from math import sin, cos, pi
 
 # Function parameters
 def f(x): 
     return 9 + sin(x + 9) + cos(x + 9)
 
-x = 10      # point where we calculate derivatives
+x = pi     # point where we calculate derivatives
 h = 0.001   # step size
 
 # First derivative formulas
