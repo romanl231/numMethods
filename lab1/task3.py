@@ -9,6 +9,9 @@ def f(x):
 def f_true_derivative(x):
     return cos(x + 9) - sin(x + 9)
 
+def f_true_second_derivative(x):
+    return -sin(x + 9) - cos(x + 9)
+
 # Numerical formulas
 def forward_difference(f, x, h): 
     return (f(x + h) - f(x)) / h
@@ -21,6 +24,13 @@ def central_difference(f, x, h):
 
 def improved_central_difference(f, x, h): 
     return (-f(x + 2*h) + 8*f(x + h) - 8*f(x - h) + f(x - 2*h)) / (12 * h)
+
+# Second derivative formulas
+def second_derivative(f, x, h):
+    return (f(x + h) - 2*f(x) + f(x - h)) / (h**2)
+
+def improved_second_derivative(f, x, h): 
+    return (-f(x + 2*h) + 16*f(x + h) - 30*f(x) + 16*f(x - h) - f(x - 2*h)) / (12 * h**2)
 
 # Interval and points
 x_points = np.linspace(0, 2*pi, 128, endpoint=False)
@@ -41,3 +51,8 @@ for method in methods:
     mse = calculate_mse(method, f, f_true_derivative, x_points, h)
     print(f"{method.__name__}: MSE = {mse}")
     
+secondDerivativeMethods = [second_derivative, improved_second_derivative]
+
+for method in secondDerivativeMethods:
+    mse = calculate_mse(method, f, f_true_second_derivative, x_points, h)
+    print(f"{method.__name__}: MSE = {mse}")
